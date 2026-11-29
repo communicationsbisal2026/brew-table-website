@@ -270,6 +270,28 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-collapse>.bt-collapse-inner{min-height:0;overflow:hidden}
 .bt-collapse.bt-collapsed{grid-template-rows:0fr;opacity:0}
 .bt-shop-hero-text .bt-outline{background:rgba(255,255,255,.55)}
+
+/* mobile polish */
+#menu h2,#full-menu h2,#rooms h2,#adventures h2,#events h2,#reviews h2,#visit h2{text-transform:none!important;font-weight:800!important;letter-spacing:-1px!important;line-height:1.05!important}
+@media (max-width:600px){
+ section[aria-label="Introduction"] .bt-outline,.bt-btn-row .bt-outline,.bt-about-text .bt-outline{width:100%;justify-content:center}
+ section[aria-label="Introduction"] div[style*="justify-content: center"]{flex-direction:column;width:100%;max-width:340px}
+ .bt-btn-row{flex-direction:column;width:100%}
+ .bt-shop-hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ .bt-shop-hero img{position:static;height:300px}
+ .bt-shop-hero:after{display:none}
+ .bt-shop-hero-text{position:static;transform:none;padding:32px 24px 8px;max-width:none;color:#3B2F2F}
+ .bt-shop-hero-text .bt-outline{width:100%;justify-content:center}
+ .bt-roasts{grid-template-columns:1fr 1fr!important;gap:12px}
+ .bt-roast{padding:24px 12px 20px}
+ .bt-roast h3{font-size:15px;margin-top:8px}
+ .bt-roast p{font-size:13px}
+ .bt-roast span{font-size:11px}
+ .bt-roast-btn{height:40px;padding:0 20px;margin-top:10px}
+ .bt-beans{height:52px}.bt-beans i{width:26px;height:38px}
+ .bt-roast-wrap{padding:48px 20px 56px}
+ .bt-hero-full h1{font-size:46px}
+}
 </style>
 </head>
 <body>
