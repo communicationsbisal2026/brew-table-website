@@ -265,6 +265,11 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-hero-inner{position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
 .bt-hero-full h1{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(48px,6.4vw,92px);line-height:1.02;letter-spacing:-1.5px;color:#3B2F2F}
 @media (max-width:760px){.bt-hero-full{align-items:flex-end;height:78vh}.bt-hero-bg{object-position:65% center}.bt-hero-full:after{background:linear-gradient(0deg,rgba(247,243,239,.95) 0%,rgba(247,243,239,.75) 35%,rgba(247,243,239,0) 70%)}.bt-hero-inner{padding-bottom:40px}}
+
+.bt-collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s ease,opacity .5s ease}
+.bt-collapse>.bt-collapse-inner{min-height:0;overflow:hidden}
+.bt-collapse.bt-collapsed{grid-template-rows:0fr;opacity:0}
+.bt-shop-hero-text .bt-outline{background:rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
@@ -371,8 +376,10 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span class="bt-eyebrow">ETHICO COFFEE</span>
 <h2>Light to dark.<br>Take it home.</h2>
 <div class="bt-tags"><span>100% Arabica</span><span>Washed</span><span>Whole bean · 250g</span></div>
+<button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="beans-more" style="align-self:flex-start">Shop beans <span aria-hidden="true" class="bt-arrow">&darr;</span></button>
 </div>
 </div>
+<div id="beans-more" class="bt-collapse bt-collapsed" aria-hidden="true"><div class="bt-collapse-inner">
 <div class="bt-roast-wrap">
 <div class="bt-roast-bar" aria-hidden="true"><span>Light</span><span>Dark</span></div>
 <div class="bt-roasts"><article class="bt-roast">
@@ -412,6 +419,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <div><span class="bt-eyebrow">OUR LITTLE SHOP</span><h3>Take a piece of Brew Table home.</h3><p>Alongside our coffee you'll find tees, ceramic mugs and handmade pouches, all on the shelves inside the café.</p></div>
 </div>
 </div>
+</div></div>
 </section>
 
 <!-- BARISTA TRAINING -->
@@ -1598,6 +1606,7 @@ Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));})
 (function(){document.querySelectorAll('.bt-toggle').forEach(function(b){var m=document.getElementById(b.getAttribute('aria-controls'));if(!m)return;
 b.addEventListener('click',function(){var open=m.classList.toggle('bt-collapsed')===false;b.setAttribute('aria-expanded',open);m.setAttribute('aria-hidden',!open);
 if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});});})();
+(function(){document.querySelectorAll('a[href="#beans"]').forEach(function(l){l.addEventListener('click',function(){var b=document.querySelector('[aria-controls=beans-more]'),m=document.getElementById('beans-more');if(b&&m&&m.classList.contains('bt-collapsed')){m.classList.remove('bt-collapsed');b.setAttribute('aria-expanded',true);m.setAttribute('aria-hidden',false);}});});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
