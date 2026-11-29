@@ -292,6 +292,12 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
  .bt-roast-wrap{padding:48px 20px 56px}
  .bt-hero-full h1{font-size:46px}
 }
+
+.bt-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.bt-split-text{display:flex;flex-direction:column;gap:16px}
+.bt-split-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media (max-width:860px){.bt-split{grid-template-columns:1fr}.bt-split-img{order:-1}}
+#adventures .bt-outline,#rooms .bt-outline{border-color:#3B2F2F;color:#3B2F2F}
 </style>
 </head>
 <body>
@@ -1337,9 +1343,11 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span style="padding: 8px 16px; border-radius: 999px; background: #E6D3B3; font-size: 14px; font-weight: 500">Helicopter charters</span>
 <span style="padding: 8px 16px; border-radius: 999px; background: #E6D3B3; font-size: 14px; font-weight: 500">Group stays</span>
 </div>
+<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="rooms-more">See rooms &amp; prices <span aria-hidden="true" class="bt-arrow">&darr;</span></button></div>
 </div>
 <img src="images/reception.jpg" alt="Ethico Retreat reception with guests" style="width: 100%; height: 380px; object-fit: cover; border-radius: 20px; display: block">
 </div>
+<div id="rooms-more" class="bt-collapse bt-collapsed" aria-hidden="true"><div class="bt-collapse-inner" style="display:flex;flex-direction:column;gap:40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
 
 <article style="background: #FFFFFF; border: 1px solid #E6D3B3; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
@@ -1413,20 +1421,23 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 
 </div>
 <p style="margin: 0; font-size: 14px; color: #6B5A55">Prices are per room for two people, including breakfast and 13% government tax. Extra guests $15 per person. Bookings: <a href="mailto:stay@ethicoretreat.com" style="font-weight: 600">stay@ethicoretreat.com</a> · <a href="tel:+9779813173747" style="font-weight: 600">+977 981-317-3747</a></p>
+</div></div>
 </div>
 </section>
 
 <!-- ADVENTURES -->
 <section id="adventures" style="background: #EFE5D6; color: #3B2F2F; padding: 96px 24px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<div class="bt-split">
+<div class="bt-split-text">
 <span style="font-size: 12px; letter-spacing: 3px; font-weight: 600; color: #F2BF27">ADVENTURES • WITH EMPACT ADVENTURES</span>
 <h2 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 36px); line-height: 1.12; text-transform: uppercase; letter-spacing: 0.5px">From our door to the trail</h2>
 <p style="margin: 0; font-weight: 300; font-size: 17px">Ethical treks, tours and safaris since 2011 — fair wages, local guides and real communities. Every group starts with a khata welcome.</p>
+<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="adv-more">See adventures <span aria-hidden="true" class="bt-arrow">&darr;</span></button><a class="bt-outline" href="https://www.empactadventures.com" target="_blank" rel="noopener" style="border: 1.5px solid #1F7A8C; color: #1F7A8C; text-decoration: none; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">See Empact treks →</a></div>
 </div>
-<a href="https://www.empactadventures.com" target="_blank" rel="noopener" style="border: 1.5px solid #1F7A8C; color: #1F7A8C; text-decoration: none; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">See Empact treks →</a>
+<img src="images/trek-welcome.jpg" alt="Trekkers wearing khata welcome scarves with Empact Adventures" class="bt-split-img">
 </div>
+<div id="adv-more" class="bt-collapse bt-collapsed" aria-hidden="true"><div class="bt-collapse-inner" style="display:flex;flex-direction:column;gap:32px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
 
 <article style="border-radius: 20px; overflow: hidden; background: #3B2F2F; color: #EFE5D6; display: flex; flex-direction: column">
@@ -1470,11 +1481,12 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span style="flex: 1 0 auto; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid #1F7A8C; font-size: 14px; font-weight: 500; white-space: nowrap; display: flex; align-items: center; justify-content: center">Custom trips</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
-<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #F2BF27; color: #EFE5D6; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Pick your adventure</strong><span style="font-size: 14px; font-weight: 300">Browse trips or tell us what you have in mind.</span></div></div>
-<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #F2BF27; color: #EFE5D6; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Plan it over coffee</strong><span style="font-size: 14px; font-weight: 300">Meet our team at Brew Table to sort the details.</span></div></div>
-<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #F2BF27; color: #EFE5D6; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Set off — then stay with us</strong><span style="font-size: 14px; font-weight: 300">Rest in our rooms before or after your trip.</span></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Pick your adventure</strong><span style="font-size: 14px; font-weight: 300">Browse trips or tell us what you have in mind.</span></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Plan it over coffee</strong><span style="font-size: 14px; font-weight: 300">Meet our team at Brew Table to sort the details.</span></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 24px; border-radius: 16px; background: rgba(59,47,47,0.06)"><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Set off — then stay with us</strong><span style="font-size: 14px; font-weight: 300">Rest in our rooms before or after your trip.</span></div></div>
 </div>
 <p style="margin: 0; font-size: 15px">Book your trip: <a href="tel:+9779851334791" style="color: #1F7A8C; font-weight: 600">+977 985-133-4791</a> · <a href="mailto:adventure@empactadventures.com" style="color: #1F7A8C; font-weight: 600">adventure@empactadventures.com</a></p>
+</div></div>
 </div>
 </section>
 
