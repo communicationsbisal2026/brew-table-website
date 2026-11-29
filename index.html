@@ -1433,7 +1433,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span style="font-size: 12px; letter-spacing: 3px; font-weight: 600; color: #F2BF27">ADVENTURES • WITH EMPACT ADVENTURES</span>
 <h2 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 36px); line-height: 1.12; text-transform: uppercase; letter-spacing: 0.5px">From our door to the trail</h2>
 <p style="margin: 0; font-weight: 300; font-size: 17px">Ethical treks, tours and safaris since 2011 — fair wages, local guides and real communities. Every group starts with a khata welcome.</p>
-<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="adv-more">See adventures <span aria-hidden="true" class="bt-arrow">&darr;</span></button><a class="bt-outline" href="https://www.empactadventures.com" target="_blank" rel="noopener" style="border: 1.5px solid #1F7A8C; color: #1F7A8C; text-decoration: none; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">See Empact treks →</a></div>
+<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="adv-more">See adventures <span aria-hidden="true" class="bt-arrow">&darr;</span></button><a class="bt-outline" href="https://www.empactadventures.com" target="_blank" rel="noopener">See Empact treks →</a></div>
 </div>
 <img src="images/trek-welcome.jpg" alt="Trekkers wearing khata welcome scarves with Empact Adventures" class="bt-split-img">
 </div>
@@ -1640,7 +1640,8 @@ Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));})
 (function(){document.querySelectorAll('.bt-toggle').forEach(function(b){var m=document.getElementById(b.getAttribute('aria-controls'));if(!m)return;
 b.addEventListener('click',function(){var open=m.classList.toggle('bt-collapsed')===false;b.setAttribute('aria-expanded',open);m.setAttribute('aria-hidden',!open);
 if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});});})();
-(function(){document.querySelectorAll('a[href="#beans"]').forEach(function(l){l.addEventListener('click',function(){var b=document.querySelector('[aria-controls=beans-more]'),m=document.getElementById('beans-more');if(b&&m&&m.classList.contains('bt-collapsed')){m.classList.remove('bt-collapsed');b.setAttribute('aria-expanded',true);m.setAttribute('aria-hidden',false);}});});})();
+(function(){document.querySelectorAll('.bt-toggle').forEach(function(b){var m=document.getElementById(b.getAttribute('aria-controls'));var sec=b.closest('section');if(!m||!sec||!sec.id)return;
+document.querySelectorAll('a[href="#'+sec.id+'"]').forEach(function(l){l.addEventListener('click',function(){if(m.classList.contains('bt-collapsed')&&sec.id!=='about'){m.classList.remove('bt-collapsed');b.setAttribute('aria-expanded',true);m.setAttribute('aria-hidden',false);}});});});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
