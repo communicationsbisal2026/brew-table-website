@@ -298,6 +298,13 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-split-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 @media (max-width:860px){.bt-split{grid-template-columns:1fr}.bt-split-img{order:-1}}
 #adventures .bt-outline,#rooms .bt-outline{border-color:#3B2F2F;color:#3B2F2F}
+
+.bt-events-more{max-width:1200px;margin:0 auto;padding-top:48px;display:flex;flex-direction:column;gap:40px}
+.bt-events-list ul{columns:2;column-gap:40px;margin:0;padding:0}
+.bt-events-list li{break-inside:avoid;margin-bottom:12px}
+.bt-events-contact{margin:16px 0 0;font-size:15px;color:#6B5A55}
+.bt-events-contact a{color:#3B2F2F;font-weight:600}
+@media (max-width:600px){.bt-events-list ul{columns:1}}
 </style>
 </head>
 <body>
@@ -1498,7 +1505,13 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span style="font-size: 12px; letter-spacing: 3px; font-weight: 600; color: #B8862E">EVENT HOSTING</span>
 <h2 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 36px); line-height: 1.12; text-transform: uppercase; letter-spacing: 0.5px">Gather around our table</h2>
 <p style="margin: 0; font-weight: 300; font-size: 17px">From boardroom to birthday — our event space seats up to 60 guests. We'll set the table, you bring the people.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 24px; font-size: 15px; font-weight: 500">
+
+<div class="bt-btn-row"><a href="#contact" style="background: #FF6B00; color: #3B2F2F; text-decoration: none; height: 52px; padding: 0 30px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">Plan an event</a><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="events-more">See what we host <span aria-hidden="true" class="bt-arrow">&darr;</span></button></div>
+</div>
+</div>
+<div id="events-more" class="bt-collapse bt-collapsed" aria-hidden="true"><div class="bt-collapse-inner">
+<div class="bt-events-more">
+<div class="bt-events-list"><ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 24px; font-size: 15px; font-weight: 500">
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Corporate Meetings</li>
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Workshops &amp; Seminars</li>
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Business Networking</li>
@@ -1507,13 +1520,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Private Parties &amp; Receptions</li>
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Product Launches &amp; Brand Events</li>
 <li style="display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B84A00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"></path></svg>Catering &amp; Group Dining</li>
-</ul>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 8px">
-<a href="#contact" style="background: #FF6B00; color: #3B2F2F; text-decoration: none; height: 52px; padding: 0 30px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">Plan an event</a>
-<span style="display: flex; flex-direction: column; font-size: 14px; line-height: 1.5"><a href="mailto:operation@ethiconepal.com" style="color: #3B2F2F; font-weight: 600">operation@ethiconepal.com</a><a href="tel:+9779702672954" style="color: #3B2F2F; font-weight: 600">+977 970-267-2954</a></span>
-</div>
-</div>
-</div>
+</ul><p class="bt-events-contact"><a href="mailto:operation@ethiconepal.com" style="color: #3B2F2F; font-weight: 600">operation@ethiconepal.com </a>&nbsp;·&nbsp;<a href="tel:+9779702672954" style="color: #3B2F2F; font-weight: 600">+977 970-267-2954</a></p></div>
 <div style="max-width: 1200px; margin: 56px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 24px">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="images/ws-speaker1.jpg" alt="Speaker in a Brew Table cap at the Business as Mission workshop" style="width: 100%; height: 280px; object-fit: cover; border-radius: 20px; display: block"><figcaption style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #5C504A">WORKSHOPS &amp; SEMINARS</figcaption></figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="images/ws-speaker2.jpg" alt="Speaker presenting to a seated audience" style="width: 100%; height: 280px; object-fit: cover; border-radius: 20px; display: block"><figcaption style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #5C504A">TALKS &amp; PRESENTATIONS</figcaption></figure>
@@ -1522,6 +1529,8 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="images/event-teamgame.jpg" alt="Team building game at Ethico Retreat" style="width: 100%; height: 280px; object-fit: cover; object-position: center 70%; border-radius: 20px; display: block"><figcaption style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #5C504A">TEAM BUILDING</figcaption></figure>
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><img src="images/event-buffet.jpg" alt="Guests serving themselves at the buffet" style="width: 100%; height: 280px; object-fit: cover; object-position: center 55%; border-radius: 20px; display: block"><figcaption style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #5C504A">CATERING &amp; GROUP DINING</figcaption></figure>
 </div>
+</div>
+</div></div>
 </section>
 
 <!-- REVIEWS -->
