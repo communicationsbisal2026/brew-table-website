@@ -352,6 +352,13 @@ section[aria-label="Quick info"] .bt-social{margin-top:2px}
 section[aria-label="Quick info"] .bt-social a{width:30px;height:30px}
 section[aria-label="Quick info"] .bt-social svg{width:15px;height:15px}
 @media (max-width:600px){section[aria-label="Quick info"] .bt-info{grid-template-columns:1fr 1fr!important}section[aria-label="Quick info"] .bt-info>div{padding:10px 8px!important;border-left:0!important}section[aria-label="Quick info"] .bt-info>div>span:last-child{font-size:13px!important;white-space:nowrap}}
+
+/* menu as overlay */
+.bt-menu-overlay{position:fixed!important;inset:0;z-index:70;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;padding-top:72px!important}
+.bt-menu-overlay.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+.bt-menu-close{position:fixed;top:18px;right:22px;z-index:71;width:46px;height:46px;border-radius:50%;border:1.5px solid #3B2F2F;background:#F7F3EF;color:#3B2F2F;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bt-menu-close:hover{background:#1E1E1E;color:#F7F3EF;border-color:#1E1E1E}
+body.bt-lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -535,7 +542,8 @@ section[aria-label="Quick info"] .bt-social svg{width:15px;height:15px}
 </section>
 
 <!-- FULL MENU -->
-<section id="full-menu" style="background: #F7F3EF; color: #3B2F2F; padding: 96px 24px">
+<section id="full-menu" class="bt-menu-overlay" role="dialog" aria-modal="true" aria-label="Brew Table menu" aria-hidden="true" style="background: #F7F3EF; color: #3B2F2F; padding: 96px 24px">
+<button type="button" class="bt-menu-close" aria-label="Close menu">&times;</button>
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
@@ -1659,6 +1667,12 @@ b.addEventListener('click',function(){var open=m.classList.toggle('bt-collapsed'
 if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});});})();
 (function(){document.querySelectorAll('.bt-toggle').forEach(function(b){var m=document.getElementById(b.getAttribute('aria-controls'));var sec=b.closest('section');if(!m||!sec||!sec.id)return;
 document.querySelectorAll('a[href="#'+sec.id+'"]').forEach(function(l){l.addEventListener('click',function(){if(m.classList.contains('bt-collapsed')&&sec.id!=='about'){m.classList.remove('bt-collapsed');b.setAttribute('aria-expanded',true);m.setAttribute('aria-hidden',false);}});});});})();
+(function(){var m=document.getElementById('full-menu');if(!m)return;var c=m.querySelector('.bt-menu-close');
+function open(e){if(e)e.preventDefault();m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('bt-lock');m.scrollTop=0;setTimeout(function(){c.focus();},50);}
+function close(){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('bt-lock');}
+document.querySelectorAll('a[href="#full-menu"]').forEach(function(a){a.addEventListener('click',open);});
+c.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+m.querySelectorAll('a[href^="#"]').forEach(function(a){if(a.getAttribute('href')!=='#full-menu')a.addEventListener('click',close);});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
