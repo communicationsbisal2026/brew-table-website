@@ -362,6 +362,13 @@ body.bt-lock{overflow:hidden}
 
 #beans.bt-menu-overlay{padding-top:0!important;background:#EFE5D6}
 #beans .bt-shop-hero{margin-top:0}
+
+/* shop panel: photo one side, text other side */
+#beans .bt-shop-hero{display:grid;grid-template-columns:1fr 1fr;height:auto;min-height:0;max-width:1248px;margin:0 auto;padding:clamp(72px,8vw,104px) 24px 0;gap:clamp(32px,5vw,72px);align-items:center;box-sizing:border-box;overflow:visible}
+#beans .bt-shop-hero img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+#beans .bt-shop-hero:after{display:none}
+#beans .bt-shop-hero-text{position:static;transform:none;max-width:none;padding:0;color:#3B2F2F}
+@media (max-width:860px){#beans .bt-shop-hero{grid-template-columns:1fr;padding-top:80px}#beans .bt-shop-hero-text{padding:0}}
 </style>
 </head>
 <body>
