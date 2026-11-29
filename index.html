@@ -212,6 +212,18 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 
 .bt-journey-img img{object-position:center bottom}
 .bt-train{background:#F7F3EF;box-shadow:0 0 0 100vmax #F7F3EF}
+
+.bt-learn{background:#F7F3EF;padding:0 24px clamp(80px,9vw,130px)}
+.bt-learn-inner{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:20px;border-top:1px solid rgba(59,47,47,.14);padding-top:clamp(56px,7vw,96px)}
+.bt-learn h2{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-1px;color:#3B2F2F}
+.bt-learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px}
+.bt-learn-grid>div{padding:32px 32px 32px 0;border-bottom:1px solid rgba(59,47,47,.14)}
+.bt-learn-grid>div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid rgba(59,47,47,.14)}
+.bt-learn-grid h3{margin:0 0 8px;font-size:17px;font-weight:700;letter-spacing:.3px;color:#3B2F2F}
+.bt-learn-grid p{margin:0;font-size:15px;line-height:1.65;color:#6B5A55}
+@media (max-width:900px){.bt-learn-grid{grid-template-columns:1fr 1fr}.bt-learn-grid>div,.bt-learn-grid>div:not(:nth-child(3n+1)){padding:24px 20px 24px 0;border-left:0}.bt-learn-grid>div:nth-child(2n){padding-left:20px;border-left:1px solid rgba(59,47,47,.14)}}
+@media (max-width:560px){.bt-learn-grid{grid-template-columns:1fr}.bt-learn-grid>div:nth-child(2n){padding-left:0;border-left:0}}
+.bt-train{padding-bottom:clamp(48px,6vw,80px)}
 </style>
 </head>
 <body>
@@ -352,8 +364,17 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <div class="bt-train-text">
 <span class="bt-eyebrow">BARISTA TRAINING</span>
 <h2>Learn the craft.</h2>
-<ul class="bt-train-list"><li>Espresso &amp; milk</li><li>Latte art</li><li>Pour over · AeroPress · Syphon</li><li>Coffee from bean to cup</li></ul>
+<p class="bt-journey-p">Hands-on lessons behind our own bar, using the same beans we grow and roast. Whether you're starting out or already pulling shots, you'll leave brewing with confidence.</p>
 <a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20am%20interested%20in%20your%20barista%20training.%20Please%20share%20the%20details." target="_blank" rel="noopener" class="bt-outline bt-outline-light">Enquire now <span aria-hidden="true">&rarr;</span></a>
+</div>
+</section>
+
+<!-- TRAINING CURRICULUM -->
+<section aria-label="What you will learn" class="bt-learn">
+<div class="bt-learn-inner">
+<span class="bt-eyebrow">WHAT YOU WILL LEARN</span>
+<h2>From bean to perfect pour.</h2>
+<div class="bt-learn-grid"><div><h3>Coffee basics</h3><p>Where coffee comes from, Arabica vs Robusta, processing, roast levels, and keeping beans fresh.</p></div><div><h3>Espresso</h3><p>Dialling in the grinder, dose, yield and time, tamping, and fixing a sour or bitter shot.</p></div><div><h3>Milk steaming</h3><p>Silky microfoam, the right temperature, and texture for every drink.</p></div><div><h3>Latte art</h3><p>Pouring the heart, tulip and rosetta, step by step until it clicks.</p></div><div><h3>Café classics</h3><p>Espresso, americano, cappuccino, latte, flat white, macchiato and mocha.</p></div><div><h3>Manual brewing</h3><p>Pour over, AeroPress, French press, moka pot and syphon.</p></div><div><h3>Tasting &amp; cupping</h3><p>Training your palate to taste acidity, sweetness, body and finish.</p></div><div><h3>Machine care</h3><p>Daily cleaning, maintenance and hygiene that keep coffee tasting right.</p></div><div><h3>Bar workflow</h3><p>Working fast and calm during a rush, and serving guests with warmth.</p></div></div>
 </div>
 </section>
 
