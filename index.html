@@ -97,13 +97,13 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 @media (max-width:760px){.bt-train{align-items:flex-end}.bt-train:after{background:linear-gradient(180deg,rgba(20,16,14,.1) 10%,rgba(20,16,14,.9) 70%)}.bt-train-text{padding:240px 24px 56px}}
 
 
-.bt-about{display:grid;grid-template-columns:1.05fr 1fr;background:#fff}
-.bt-about-img{position:relative;min-height:640px}
-.bt-about-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bt-since{position:absolute;right:0;bottom:0;background:#14100E;color:#fff;padding:28px 36px;display:flex;flex-direction:column;line-height:1}
+.bt-about{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(32px,4vw,64px);background:#fff;max-width:1320px;margin:0 auto;padding:clamp(56px,8vw,120px) 24px}
+.bt-about-img{position:relative;aspect-ratio:3/2}
+.bt-about-img img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 30px 60px rgba(42,29,22,.16)}
+.bt-since{position:absolute;right:-16px;bottom:-24px;background:#14100E;color:#fff;padding:28px 36px;display:flex;flex-direction:column;line-height:1}
 .bt-since small{font-size:12px;letter-spacing:4px;color:#C9A15C;font-weight:600;margin-bottom:8px}
 .bt-since b{font-family:'Montserrat',sans-serif;font-size:64px;font-weight:800;letter-spacing:-2px}
-.bt-about-text{padding:clamp(48px,7vw,110px) clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:24px;color:#1A1210}
+.bt-about-text{padding:0;display:flex;flex-direction:column;justify-content:center;gap:24px;color:#1A1210}
 .bt-about-text h2{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(36px,4.4vw,58px);line-height:1.04;letter-spacing:-1px}
 .bt-about-text>p{margin:0;font-size:17px;line-height:1.7;color:#5C504A}
 .bt-eyebrow-dark{color:#B8862E}
@@ -112,7 +112,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-mv>div+div{padding-left:24px;border-left:1px solid #E8E2DA}
 .bt-mv span{font-size:12px;letter-spacing:3px;font-weight:700;color:#1A1210}
 .bt-mv p{margin:10px 0 0;font-size:16px;line-height:1.6;color:#5C504A}
-@media (max-width:900px){.bt-about{grid-template-columns:1fr}.bt-about-img{min-height:72vw}.bt-mv{grid-template-columns:1fr}.bt-mv>div+div{padding-left:0;border-left:0;border-top:1px solid #E8E2DA;margin-top:24px}}
+@media (max-width:900px){.bt-about{grid-template-columns:1fr}.bt-since{right:12px;bottom:-20px;padding:18px 24px}.bt-since b{font-size:44px}.bt-mv{grid-template-columns:1fr}.bt-mv>div+div{padding-left:0;border-left:0;border-top:1px solid #E8E2DA;margin-top:24px}}
 
 
 .bt-about-text h2 em{font-style:normal;font-weight:300;display:block;font-size:.55em;letter-spacing:-.3px;margin-top:12px;color:#5C504A}
@@ -203,7 +203,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <!-- ABOUT -->
 <section id="about" class="bt-about">
 <div class="bt-about-img">
-<img src="images/group.jpg" alt="Guests sharing a meal at a long table at Brew Table">
+<img src="images/group-landscape.jpg" alt="Guests sharing a meal at a long table at Brew Table">
 <div class="bt-since"><small>BREWING SINCE</small><b>2013</b></div>
 </div>
 <div class="bt-about-text">
