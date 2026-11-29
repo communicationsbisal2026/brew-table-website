@@ -312,9 +312,10 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 
 /* zig-zag image sides on desktop */
 @media (min-width:901px){
- .bt-journey-img{order:2}
+ .bt-journey-img{order:0}
  .bt-split-img{order:-1}
  #events > div:first-child > img{order:2}
+ .bt-train>img{order:2}
 }
 
 /* ===== spacing & alignment system ===== */
@@ -455,26 +456,6 @@ body.bt-lock{overflow:hidden}
 </div>
 </section>
 
-<!-- FARM TO CUP -->
-<section id="coffee" class="bt-journey">
-<div class="bt-journey-img"><img loading="lazy" decoding="async" src="images/sorting-beans.webp" alt="Hand-sorting freshly roasted Ethico Coffee beans"></div>
-<div class="bt-journey-text">
-<span class="bt-eyebrow">FROM OUR FARM TO YOUR CUP</span>
-<h2>Grown by us.<br>Roasted by us.</h2>
-<p class="bt-journey-p">Every bean we serve is grown on our own farm in Nepal and roasted by hand, right here in Jawalakhel.</p>
-<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="journey-more">Our journey <span aria-hidden="true" class="bt-arrow">&darr;</span></button><a href="#beans" class="bt-outline">Shop <span aria-hidden="true">&rarr;</span></a></div>
-</div>
-</section>
-
-<!-- JOURNEY MORE -->
-<section id="journey-more" aria-label="Our coffee journey" class="bt-learn bt-collapsed" aria-hidden="true">
-<div class="bt-learn-inner">
-<span class="bt-eyebrow">OUR JOURNEY</span>
-<h2>Every bean has a story.</h2>
-<div class="bt-learn-grid"><div><h3>The farm</h3><p>Our Arabica grows on our own land in the hills of Nepal, where cooler nights slow the cherries down and build natural sweetness.</p></div><div><h3>Hand-picked</h3><p>We pick only ripe, red cherries by hand, a few trees at a time, so every harvest starts with the best fruit.</p></div><div><h3>Washed &amp; sun-dried</h3><p>The fruit is removed, the beans are washed clean and dried in the sun, giving a bright, clean cup.</p></div><div><h3>Small-batch roasting</h3><p>We roast in small batches here in Jawalakhel, watching colour, aroma and time in every single batch.</p></div><div><h3>Light to dark</h3><p>From bright light roasts to bold dark roasts, each profile brings out a different side of the same bean.</p></div><div><h3>Always fresh</h3><p>Beans are packed soon after roasting, whole and sealed, so they reach your cup at their best.</p></div></div>
-</div>
-</section>
-
 <!-- BEANS SHOP -->
 <section id="beans" class="bt-shop bt-menu-overlay" role="dialog" aria-modal="true" aria-label="Brew Table shop" aria-hidden="true">
 <button type="button" class="bt-menu-close" aria-label="Close shop">&times;</button>
@@ -527,26 +508,6 @@ body.bt-lock{overflow:hidden}
 </div>
 </div>
 </div></div>
-</section>
-
-<!-- BARISTA TRAINING -->
-<section id="training" class="bt-train">
-<img loading="lazy" decoding="async" src="images/barista.webp" alt="Barista training at the Brew Table espresso bar">
-<div class="bt-train-text">
-<span class="bt-eyebrow">BARISTA TRAINING</span>
-<h2>Learn the craft.</h2>
-<p class="bt-journey-p">Hands-on lessons behind our own bar, using the same beans we grow and roast. Whether you're starting out or already pulling shots, you'll leave brewing with confidence.</p>
-<div class="bt-btn-row"><a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20am%20interested%20in%20your%20barista%20training.%20Please%20share%20the%20details." target="_blank" rel="noopener" class="bt-outline bt-outline-light">Enquire now <span aria-hidden="true">&rarr;</span></a><button type="button" class="bt-outline bt-outline-light bt-toggle" aria-expanded="false" aria-controls="learn">What you'll learn <span aria-hidden="true" class="bt-arrow">&darr;</span></button></div>
-</div>
-</section>
-
-<!-- TRAINING CURRICULUM -->
-<section id="learn" aria-label="What you will learn" class="bt-learn bt-collapsed" aria-hidden="true">
-<div class="bt-learn-inner">
-<span class="bt-eyebrow">WHAT YOU WILL LEARN</span>
-<h2>From bean to perfect pour.</h2>
-<div class="bt-learn-grid"><div><h3>Coffee basics</h3><p>Where coffee comes from, Arabica vs Robusta, processing, roast levels, and keeping beans fresh.</p></div><div><h3>Espresso</h3><p>Dialling in the grinder, dose, yield and time, tamping, and fixing a sour or bitter shot.</p></div><div><h3>Milk steaming</h3><p>Silky microfoam, the right temperature, and texture for every drink.</p></div><div><h3>Latte art</h3><p>Pouring the heart, tulip and rosetta, step by step until it clicks.</p></div><div><h3>Café classics</h3><p>Espresso, americano, cappuccino, latte, flat white, macchiato and mocha.</p></div><div><h3>Manual brewing</h3><p>Pour over, AeroPress, French press, moka pot and syphon.</p></div><div><h3>Tasting &amp; cupping</h3><p>Training your palate to taste acidity, sweetness, body and finish.</p></div><div><h3>Bar workflow &amp; hygiene</h3><p>Keeping the machine and bar spotless, and staying calm and quick during a rush.</p></div><div><h3>Talking to guests</h3><p>Greeting guests warmly, taking orders clearly, recommending drinks, and handling complaints with patience and a smile.</p></div></div>
-</div>
 </section>
 
 <!-- FULL MENU -->
@@ -1555,6 +1516,46 @@ body.bt-lock{overflow:hidden}
 </div>
 </div>
 </div></div>
+</section>
+
+<!-- FARM TO CUP -->
+<section id="coffee" class="bt-journey">
+<div class="bt-journey-img"><img loading="lazy" decoding="async" src="images/sorting-beans.webp" alt="Hand-sorting freshly roasted Ethico Coffee beans"></div>
+<div class="bt-journey-text">
+<span class="bt-eyebrow">FROM OUR FARM TO YOUR CUP</span>
+<h2>Grown by us.<br>Roasted by us.</h2>
+<p class="bt-journey-p">Every bean we serve is grown on our own farm in Nepal and roasted by hand, right here in Jawalakhel.</p>
+<div class="bt-btn-row"><button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="journey-more">Our journey <span aria-hidden="true" class="bt-arrow">&darr;</span></button><a href="#beans" class="bt-outline">Shop <span aria-hidden="true">&rarr;</span></a></div>
+</div>
+</section>
+
+<!-- JOURNEY MORE -->
+<section id="journey-more" aria-label="Our coffee journey" class="bt-learn bt-collapsed" aria-hidden="true">
+<div class="bt-learn-inner">
+<span class="bt-eyebrow">OUR JOURNEY</span>
+<h2>Every bean has a story.</h2>
+<div class="bt-learn-grid"><div><h3>The farm</h3><p>Our Arabica grows on our own land in the hills of Nepal, where cooler nights slow the cherries down and build natural sweetness.</p></div><div><h3>Hand-picked</h3><p>We pick only ripe, red cherries by hand, a few trees at a time, so every harvest starts with the best fruit.</p></div><div><h3>Washed &amp; sun-dried</h3><p>The fruit is removed, the beans are washed clean and dried in the sun, giving a bright, clean cup.</p></div><div><h3>Small-batch roasting</h3><p>We roast in small batches here in Jawalakhel, watching colour, aroma and time in every single batch.</p></div><div><h3>Light to dark</h3><p>From bright light roasts to bold dark roasts, each profile brings out a different side of the same bean.</p></div><div><h3>Always fresh</h3><p>Beans are packed soon after roasting, whole and sealed, so they reach your cup at their best.</p></div></div>
+</div>
+</section>
+
+<!-- BARISTA TRAINING -->
+<section id="training" class="bt-train">
+<img loading="lazy" decoding="async" src="images/barista.webp" alt="Barista training at the Brew Table espresso bar">
+<div class="bt-train-text">
+<span class="bt-eyebrow">BARISTA TRAINING</span>
+<h2>Learn the craft.</h2>
+<p class="bt-journey-p">Hands-on lessons behind our own bar, using the same beans we grow and roast. Whether you're starting out or already pulling shots, you'll leave brewing with confidence.</p>
+<div class="bt-btn-row"><a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20am%20interested%20in%20your%20barista%20training.%20Please%20share%20the%20details." target="_blank" rel="noopener" class="bt-outline bt-outline-light">Enquire now <span aria-hidden="true">&rarr;</span></a><button type="button" class="bt-outline bt-outline-light bt-toggle" aria-expanded="false" aria-controls="learn">What you'll learn <span aria-hidden="true" class="bt-arrow">&darr;</span></button></div>
+</div>
+</section>
+
+<!-- TRAINING CURRICULUM -->
+<section id="learn" aria-label="What you will learn" class="bt-learn bt-collapsed" aria-hidden="true">
+<div class="bt-learn-inner">
+<span class="bt-eyebrow">WHAT YOU WILL LEARN</span>
+<h2>From bean to perfect pour.</h2>
+<div class="bt-learn-grid"><div><h3>Coffee basics</h3><p>Where coffee comes from, Arabica vs Robusta, processing, roast levels, and keeping beans fresh.</p></div><div><h3>Espresso</h3><p>Dialling in the grinder, dose, yield and time, tamping, and fixing a sour or bitter shot.</p></div><div><h3>Milk steaming</h3><p>Silky microfoam, the right temperature, and texture for every drink.</p></div><div><h3>Latte art</h3><p>Pouring the heart, tulip and rosetta, step by step until it clicks.</p></div><div><h3>Café classics</h3><p>Espresso, americano, cappuccino, latte, flat white, macchiato and mocha.</p></div><div><h3>Manual brewing</h3><p>Pour over, AeroPress, French press, moka pot and syphon.</p></div><div><h3>Tasting &amp; cupping</h3><p>Training your palate to taste acidity, sweetness, body and finish.</p></div><div><h3>Bar workflow &amp; hygiene</h3><p>Keeping the machine and bar spotless, and staying calm and quick during a rush.</p></div><div><h3>Talking to guests</h3><p>Greeting guests warmly, taking orders clearly, recommending drinks, and handling complaints with patience and a smile.</p></div></div>
+</div>
 </section>
 
 <!-- REVIEWS -->
