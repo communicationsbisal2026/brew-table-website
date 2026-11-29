@@ -305,6 +305,13 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-events-contact{margin:16px 0 0;font-size:15px;color:#6B5A55}
 .bt-events-contact a{color:#3B2F2F;font-weight:600}
 @media (max-width:600px){.bt-events-list ul{columns:1}}
+
+/* zig-zag image sides on desktop */
+@media (min-width:901px){
+ .bt-journey-img{order:2}
+ .bt-split-img{order:-1}
+ #events > div:first-child > img{order:2}
+}
 </style>
 </head>
 <body>
