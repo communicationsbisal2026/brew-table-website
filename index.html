@@ -210,7 +210,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-train-text{padding:0}
 @media (max-width:900px){.bt-train>img{height:auto}}
 
-.bt-journey-img img{object-position:center bottom}
+.bt-journey-img img{object-position:center 60%}
 .bt-train{background:#F7F3EF;box-shadow:0 0 0 100vmax #F7F3EF}
 
 .bt-learn{background:#F7F3EF;padding:0 24px clamp(80px,9vw,130px)}
@@ -249,6 +249,15 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-social a:hover{background:#1E1E1E;border-color:#1E1E1E;color:#F7F3EF;transform:translateY(-2px)}
 .bt-social-dark a{border-color:rgba(247,243,239,.4);color:#F7F3EF}
 .bt-social-dark a:hover{background:#C9A15C;border-color:#C9A15C;color:#1E1E1E}
+
+.bt-shop-more{max-width:1320px;margin:0 auto;padding:0 24px clamp(80px,9vw,120px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px)}
+.bt-shop-feature{background:#F7F3EF;display:flex;flex-direction:column}
+.bt-shop-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.bt-shop-feature>div{padding:32px 32px 36px;display:flex;flex-direction:column;gap:10px}
+.bt-shop-feature h3{margin:0;font-family:'Montserrat',sans-serif;font-size:24px;font-weight:800;color:#3B2F2F;letter-spacing:-.3px}
+.bt-shop-feature p{margin:0;font-size:15px;line-height:1.7;color:#6B5A55}
+.bt-shop-feature:first-child img{object-position:center 45%}
+@media (max-width:860px){.bt-shop-more{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -284,7 +293,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <h1 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(48px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -1.5px; color: #3B2F2F">Ethical.<br>Origin.<br>Crafted.</h1>
 </div>
 <div class="bt-hero-img" style="align-self: end; display: flex; justify-content: center">
-<img src="images/hero-bags.jpg" alt="Ethico Coffee bags on a table at Brew Table" style="width: 100%; max-width: 460px; height: 500px; object-fit: cover; object-position: center 40%; border-radius: 230px 230px 0 0; display: block; box-shadow: 0 30px 60px rgba(42,29,22,0.18)">
+<img src="images/shelf.jpg" alt="Shelves of Ethico Coffee bags at Brew Table" style="width: 100%; max-width: 460px; height: 500px; object-fit: cover; object-position: 60% 30%; border-radius: 230px 230px 0 0; display: block; box-shadow: 0 30px 60px rgba(42,29,22,0.18)">
 </div>
 </div>
 </section>
@@ -333,7 +342,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 
 <!-- FARM TO CUP -->
 <section id="coffee" class="bt-journey">
-<div class="bt-journey-img"><img src="images/coffee-bags2.jpg" alt="Ethico Coffee, grown and roasted by Brew Table"></div>
+<div class="bt-journey-img"><img src="images/sealing.jpg" alt="Sealing a fresh bag of Ethico Coffee by hand"></div>
 <div class="bt-journey-text">
 <span class="bt-eyebrow">FROM OUR FARM TO YOUR CUP</span>
 <h2>Grown by us.<br>Roasted by us.</h2>
@@ -389,6 +398,16 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20would%20like%20to%20order%20Ethico%20Coffee%20-%20Dark%20roast%20%28250g%29." target="_blank" rel="noopener" class="bt-roast-btn">Order</a>
 </article></div>
 <p class="bt-shop-note">Freshly roasted in small batches. Order on WhatsApp or pick up at the café.</p>
+</div>
+<div class="bt-shop-more">
+<div class="bt-shop-feature">
+<img src="images/label.jpg" alt="Ethico Coffee bag label showing roast level, weight and date">
+<div><span class="bt-eyebrow">EVERY BAG, CLEARLY MARKED</span><h3>Know what's inside.</h3><p>100% Arabica, washed process, whole bean. Each label shows the roast level from light to dark, the weight and the roast date, filled in by hand.</p></div>
+</div>
+<div class="bt-shop-feature">
+<img src="images/merch.jpg" alt="Brew Table shop with tees, ceramic mugs, pouches and Ethico Coffee">
+<div><span class="bt-eyebrow">OUR LITTLE SHOP</span><h3>Take a piece of Brew Table home.</h3><p>Alongside our coffee you'll find tees, ceramic mugs and handmade pouches, all on the shelves inside the café.</p></div>
+</div>
 </div>
 </section>
 
