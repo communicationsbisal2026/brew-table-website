@@ -312,6 +312,33 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
  .bt-split-img{order:-1}
  #events > div:first-child > img{order:2}
 }
+
+/* ===== spacing & alignment system ===== */
+:root{--bt-wrap:1248px;--bt-pad-y:clamp(72px,8vw,112px)}
+.bt-head>div{max-width:1200px!important}
+.bt-hero-inner,.bt-about,.bt-journey,.bt-train,.bt-shop-more,.bt-roast-wrap,.bt-learn-inner,.bt-events-more{max-width:var(--bt-wrap)!important;box-sizing:border-box}
+.bt-learn-inner,.bt-events-more{max-width:1200px!important}
+.bt-vm-inner{max-width:1200px}
+.bt-about,.bt-journey,.bt-train{padding-top:var(--bt-pad-y)!important;padding-bottom:var(--bt-pad-y)!important}
+.bt-vm{padding-top:var(--bt-pad-y);padding-bottom:var(--bt-pad-y)}
+.bt-vm.bt-collapsed{padding-top:0;padding-bottom:0}
+.bt-learn{padding-bottom:var(--bt-pad-y)}
+.bt-learn.bt-collapsed{padding-bottom:0}
+.bt-learn-inner{padding-top:var(--bt-pad-y)!important}
+.bt-learn.bt-collapsed>.bt-learn-inner{padding-top:0!important}
+.bt-roast-wrap{padding-top:var(--bt-pad-y)!important;padding-bottom:calc(var(--bt-pad-y)*.6)!important}
+.bt-shop-more{padding-bottom:var(--bt-pad-y)!important}
+section[aria-label="Introduction"]{padding-top:var(--bt-pad-y)!important;padding-bottom:var(--bt-pad-y)!important}
+#full-menu,#rooms,#adventures,#events,section[aria-label="Guest reviews"],#visit{padding-top:var(--bt-pad-y)!important;padding-bottom:var(--bt-pad-y)!important}
+/* one heading scale for every section */
+section:not(#home) h2{font-size:clamp(32px,3.4vw,50px)!important;line-height:1.08!important;letter-spacing:-1px!important;margin:0!important}
+.bt-hero-full h1{font-size:clamp(48px,6vw,88px)}
+/* consistent text rhythm */
+.bt-about-text,.bt-journey-text,.bt-train-text,.bt-split-text,.bt-shop-hero-text{gap:20px!important}
+.bt-journey-p,.bt-about-text>p,.bt-split-text>p,.bt-train-text>p{font-size:17px!important;line-height:1.75!important;margin:0!important}
+.bt-eyebrow{display:block;margin-bottom:-4px}
+.bt-btn-row{margin-top:8px}
+@media (max-width:600px){:root{--bt-pad-y:64px}}
 </style>
 </head>
 <body>
