@@ -231,6 +231,15 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-vm{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s ease,padding .6s ease,opacity .5s ease}
 .bt-vm>.bt-vm-inner{min-height:0;overflow:hidden}
 .bt-vm.bt-collapsed{grid-template-rows:0fr;padding-top:0;padding-bottom:0;opacity:0}
+
+.bt-toggle{background:transparent;cursor:pointer;font-family:inherit}
+.bt-toggle .bt-arrow{display:inline-block;transition:transform .35s}
+.bt-toggle[aria-expanded="true"] .bt-arrow{transform:rotate(180deg)}
+.bt-learn{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s ease,padding .6s ease,opacity .5s ease}
+.bt-learn>.bt-learn-inner{min-height:0;overflow:hidden}
+.bt-learn.bt-collapsed{grid-template-rows:0fr;padding-bottom:0;opacity:0}
+.bt-btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.bt-btn-row .bt-outline-light{align-self:auto}
 </style>
 </head>
 <body>
@@ -292,7 +301,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <h2>Brewing since 2013.<br><em>Over a decade of cups, stories and familiar faces.</em></h2>
 <p>What started in 2013 as a simple love for good coffee has been slowly roasting into something richer. Every year has added a little more flavour: more regulars, more conversations, more reasons to stay a while.</p>
 <p>We still pour our heart into every cup. Today we grow and roast our own coffee, host stays upstairs and set off on adventures with our sister team.</p>
-<button type="button" class="bt-outline bt-mv-toggle" aria-expanded="false" aria-controls="mission">Our Mission <span aria-hidden="true" class="bt-arrow">&darr;</span></button>
+<button type="button" class="bt-outline bt-toggle" aria-expanded="false" aria-controls="mission">Our Mission <span aria-hidden="true" class="bt-arrow">&darr;</span></button>
 </div>
 </section>
 
@@ -372,12 +381,12 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span class="bt-eyebrow">BARISTA TRAINING</span>
 <h2>Learn the craft.</h2>
 <p class="bt-journey-p">Hands-on lessons behind our own bar, using the same beans we grow and roast. Whether you're starting out or already pulling shots, you'll leave brewing with confidence.</p>
-<a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20am%20interested%20in%20your%20barista%20training.%20Please%20share%20the%20details." target="_blank" rel="noopener" class="bt-outline bt-outline-light">Enquire now <span aria-hidden="true">&rarr;</span></a>
+<div class="bt-btn-row"><a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20am%20interested%20in%20your%20barista%20training.%20Please%20share%20the%20details." target="_blank" rel="noopener" class="bt-outline bt-outline-light">Enquire now <span aria-hidden="true">&rarr;</span></a><button type="button" class="bt-outline bt-outline-light bt-toggle" aria-expanded="false" aria-controls="learn">What you'll learn <span aria-hidden="true" class="bt-arrow">&darr;</span></button></div>
 </div>
 </section>
 
 <!-- TRAINING CURRICULUM -->
-<section aria-label="What you will learn" class="bt-learn">
+<section id="learn" aria-label="What you will learn" class="bt-learn bt-collapsed" aria-hidden="true">
 <div class="bt-learn-inner">
 <span class="bt-eyebrow">WHAT YOU WILL LEARN</span>
 <h2>From bean to perfect pour.</h2>
@@ -1546,9 +1555,9 @@ window.open('https://wa.me/9779702672356?text='+encodeURIComponent(lines.join('\
 var map={};links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)map[el.id]=a;});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('is-active');});map[e.target.id].classList.add('is-active');}});},{rootMargin:'-45% 0px -50% 0px'});
 Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();
-(function(){var b=document.querySelector('.bt-mv-toggle'),m=document.getElementById('mission');if(!b||!m)return;
+(function(){document.querySelectorAll('.bt-toggle').forEach(function(b){var m=document.getElementById(b.getAttribute('aria-controls'));if(!m)return;
 b.addEventListener('click',function(){var open=m.classList.toggle('bt-collapsed')===false;b.setAttribute('aria-expanded',open);m.setAttribute('aria-hidden',!open);
-if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});})();
+if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
