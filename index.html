@@ -195,6 +195,20 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 @media (max-width:860px){.bt-pillars>div+div{border-top-color:rgba(247,243,239,.14)}}
 
 .bt-journey-p{margin:0;font-size:18px;line-height:1.75;color:#6B5A55;max-width:520px}
+
+/* balanced photo sizes */
+.bt-gallery{max-width:1320px;margin:0 auto;padding:16px 24px 96px;gap:16px;background:transparent;box-shadow:0 0 0 100vmax #F7F3EF;clip-path:inset(0 -100vmax)}
+.bt-gallery img{height:auto;aspect-ratio:4/5}
+@media (max-width:860px){.bt-gallery img{height:auto}}
+.bt-journey{max-width:1320px;margin:0 auto;min-height:0;padding:clamp(64px,8vw,120px) 24px;gap:clamp(32px,5vw,80px);align-items:center;box-shadow:0 0 0 100vmax #F7F3EF;clip-path:inset(0 -100vmax)}
+.bt-journey-img img{height:auto;min-height:0;aspect-ratio:4/5;max-height:640px}
+.bt-journey-text{padding:0}
+@media (max-width:900px){.bt-journey-img img{height:auto;aspect-ratio:4/3}}
+.bt-shop-hero{height:clamp(380px,42vw,560px);min-height:0}
+.bt-train{max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) 24px;gap:clamp(32px,5vw,80px);align-items:center;box-shadow:0 0 0 100vmax #E6D3B3;clip-path:inset(0 -100vmax)}
+.bt-train>img{height:auto;min-height:0;aspect-ratio:4/3;width:100%}
+.bt-train-text{padding:0}
+@media (max-width:900px){.bt-train>img{height:auto}}
 </style>
 </head>
 <body>
@@ -230,7 +244,7 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <h1 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(48px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -1.5px; color: #3B2F2F">Ethical.<br>Origin.<br>Crafted.</h1>
 </div>
 <div class="bt-hero-img" style="align-self: end; display: flex; justify-content: center">
-<img src="images/hero-bags.jpg" alt="Ethico Coffee bags on a table at Brew Table" style="width: 100%; max-width: 520px; height: 560px; object-fit: cover; object-position: center 40%; border-radius: 240px 240px 0 0; display: block; box-shadow: 0 30px 60px rgba(42,29,22,0.18)">
+<img src="images/hero-bags.jpg" alt="Ethico Coffee bags on a table at Brew Table" style="width: 100%; max-width: 460px; height: 500px; object-fit: cover; object-position: center 40%; border-radius: 230px 230px 0 0; display: block; box-shadow: 0 30px 60px rgba(42,29,22,0.18)">
 </div>
 </div>
 </section>
