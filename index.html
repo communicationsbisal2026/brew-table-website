@@ -28,20 +28,30 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Brew Table Cafe", "url": "https://www.brewtablenepal.com/", "image": "https://www.brewtablenepal.com/images/og-image.jpg", "logo": "https://www.brewtablenepal.com/images/favicon.png", "description": "Café in Jawalakhel, Lalitpur serving brunch, craft brews and fine pours, with rooms upstairs (Ethico Retreat), ethical treks (Empact Adventures) and event space for up to 60 guests.", "telephone": "+977-970-267-2356", "email": "brew@brewtablenepal.com", "priceRange": "Rs. 50–699", "servesCuisine": ["Coffee", "Breakfast", "Brunch", "Cafe"], "address": {"@type": "PostalAddress", "streetAddress": "Damodar Marg-13, next to Steel Tower & LDTA, Jawalakhel", "addressLocality": "Lalitpur", "postalCode": "44600", "addressCountry": "NP"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "21:00"}], "sameAs": ["https://instagram.com/brew_table", "https://www.facebook.com/profile.php?id=61576324247261", "https://www.tiktok.com/@brewtable"], "hasMenu": "https://www.brewtablenepal.com/#full-menu"}</script>
 <style>
-.bt-burger{display:none;width:44px;height:44px;border:1px solid rgba(247,243,239,.25);border-radius:12px;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.bt-nav{flex:1 1 auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:30px;font-size:15px;font-weight:500;white-space:nowrap}
+.bt-nav a{color:#2A1D16;text-decoration:none;padding:30px 0 27px;border-bottom:3px solid transparent;transition:border-color .2s,color .2s}
+.bt-nav a:hover,.bt-nav a.is-active{border-bottom-color:#2A1D16}
+.bt-cta{color:#2A1D16;text-decoration:none;height:44px;padding:0 20px;border:1.5px solid #2A1D16;font-size:14px;font-weight:600;box-sizing:border-box;display:inline-flex;align-items:center;transition:background .2s,color .2s}
+.bt-cta:hover{background:#2A1D16;color:#fff}
+.bt-outline{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 32px;border:1.5px solid #2A1D16;color:#2A1D16;text-decoration:none;font-weight:700;font-size:15px;box-sizing:border-box;transition:background .2s,color .2s}
+.bt-outline:hover{background:#2A1D16;color:#fff}
+.bt-burger{display:none;width:44px;height:44px;border:1px solid #E0D8CE;border-radius:10px;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .bt-burger svg path{transition:transform .25s,opacity .2s;transform-origin:12px 12px}
 .bt-burger[aria-expanded="true"] .l1{transform:translateY(5px) rotate(45deg)}
 .bt-burger[aria-expanded="true"] .l2{opacity:0}
 .bt-burger[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
+[id]{scroll-margin-top:90px}
 .bt-nav-cta{display:none}
-@media (max-width:820px){
+@media (max-width:980px){
  .bt-burger{display:inline-flex;order:2}
  .bt-cta{display:none !important}
  .bt-nav{display:none !important}
- .bt-nav.open{display:flex !important;order:3 !important;flex:0 0 100% !important;width:100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding:8px 0 16px;overflow:visible}
- .bt-nav.open a{padding:14px 4px !important;font-size:17px;border-bottom:1px solid rgba(247,243,239,.12)}
- .bt-nav.open .bt-nav-cta{display:flex;justify-content:center;margin-top:16px;border:none !important;background:#FF6B00;color:#2A1D16 !important;border-radius:999px;font-weight:700;text-decoration:none}
+ .bt-nav.open{display:flex !important;order:3 !important;flex:0 0 100% !important;width:100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding:4px 0 16px;overflow:visible}
+ .bt-nav.open a{padding:14px 4px !important;font-size:17px;border-bottom:1px solid #EEE7DF !important}
+ .bt-nav.open .bt-nav-cta{display:flex;justify-content:center;margin-top:16px;border:1.5px solid #2A1D16 !important;font-weight:700}
+ .bt-logo{height:48px !important}
 }
+@media (max-width:860px){.bt-hero-img img{height:420px !important;max-width:420px !important}}
 .bt-wa{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
 .bt-wa:hover{transform:scale(1.07)}
 .bt-wa-tip{position:absolute;right:72px;white-space:nowrap;background:#3B2F2F;color:#F7F3EF;font:600 13px Montserrat,sans-serif;padding:8px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -53,41 +63,45 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <div style="width: 100%; background: #F7F3EF; color: #3B2F2F; font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.6">
 
 <!-- NAV -->
-<header style="background: #3B2F2F; color: #F7F3EF; padding: 0 24px">
-<div style="max-width: 1200px; margin: 0 auto; min-height: 84px; padding: 12px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
-<a href="#home" aria-label="Brew Table home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F7F3EF">
-<img class="bt-logo" src="images/bt-logo-horizontal.png" alt="Brew Table Cafe — Ethical, Origin, Crafted" style="height: 54px; width: auto; display: block">
+<header class="bt-head" style="background: rgba(255,255,255,0.96); color: #2A1D16; padding: 0 24px; border-bottom: 1px solid #E8E2DA; position: sticky; top: 0; z-index: 40; backdrop-filter: blur(8px)">
+<div style="max-width: 1200px; margin: 0 auto; min-height: 84px; padding: 10px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+<a href="#home" aria-label="Brew Table home" style="display: flex; align-items: center; text-decoration: none">
+<img class="bt-logo" src="images/bt-logo-horizontal-dark.png" alt="Brew Table Cafe — Ethical, Origin, Crafted" style="height: 58px; width: auto; display: block">
 </a>
-<button type="button" class="bt-burger" aria-label="Open menu" aria-expanded="false" aria-controls="bt-nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F3EF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
-<nav id="bt-nav" class="bt-nav" aria-label="Main" style="flex: 1 1 auto; display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 28px; font-size: 14px; font-weight: 500; white-space: nowrap">
-<a href="#about" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">About</a>
-<a href="#full-menu" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">Menu</a>
-<a href="#rooms" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">Rooms</a>
-<a href="#adventures" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">Adventures</a>
-<a href="#events" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">Events</a>
-<a href="#visit" style="color: #F7F3EF; text-decoration: none; padding: 10px 0">Visit Us</a>
+<button type="button" class="bt-burger" aria-label="Open menu" aria-expanded="false" aria-controls="bt-nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A1D16" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+<nav id="bt-nav" class="bt-nav" aria-label="Main">
+<a href="#home" class="is-active">Home</a>
+<a href="#about">About Us</a>
+<a href="#full-menu">Menu</a>
+<a href="#rooms">Rooms</a>
+<a href="#adventures">Adventures</a>
+<a href="#events">Events</a>
+<a href="#visit">Visit Us</a>
 <a class="bt-nav-cta" href="#contact">Book a Table</a>
 </nav>
-<a class="bt-cta" href="#contact" style="background: #FF6B00; color: #2A1D16; text-decoration: none; height: 48px; padding: 0 24px; border-radius: 999px; font-size: 14px; font-weight: 600; box-sizing: border-box; display: inline-flex; align-items: center">Book a Table</a>
+<a class="bt-cta" href="#contact">Book a Table</a>
 </div>
 </header>
 
 <!-- HERO -->
-<section id="home" style="background: #3B2F2F; color: #F7F3EF; padding: 48px 24px 96px">
-<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<span style="font-size: 12px; letter-spacing: 3px; font-weight: 600; color: #FF8A33">ETHICAL • ORIGIN • CRAFTED</span>
-<h1 style="margin: 0; text-transform: uppercase; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: 0.5px">Warm brews,<br>cozy tables,<br><span style="color: #FF6B00">a home in<br>the city</span></h1>
-<p style="margin: 0; font-size: 18px; font-weight: 300; color: #E6D3B3; max-width: 460px">Brunch, craft brews and fine pours from 7am to 9pm — with cozy rooms upstairs and adventures that start right at our table.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="#contact" style="background: #FF6B00; color: #2A1D16; text-decoration: none; height: 52px; padding: 0 30px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">Book a Table</a>
-<a href="#menu" style="border: 1.5px solid #E6D3B3; color: #F7F3EF; text-decoration: none; height: 52px; padding: 0 30px; border-radius: 999px; font-weight: 600; font-size: 15px; box-sizing: border-box; display: inline-flex; align-items: center">See the Menu</a>
+<section id="home" class="bt-hero" style="background: #F3EEE8 url('images/hero-bg.jpg') center/cover no-repeat; padding: 0 24px; overflow: hidden">
+<div style="max-width: 1200px; margin: 0 auto; min-height: 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: center">
+<div style="padding: 72px 0">
+<h1 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(48px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -1.5px; color: #1A1210">Ethical.<br>Origin.<br>Crafted.</h1>
+</div>
+<div class="bt-hero-img" style="align-self: end; display: flex; justify-content: center">
+<img src="images/hero-bags.jpg" alt="Ethico Coffee bags on a table at Brew Table" style="width: 100%; max-width: 520px; height: 560px; object-fit: cover; object-position: center 40%; border-radius: 240px 240px 0 0; display: block; box-shadow: 0 30px 60px rgba(42,29,22,0.18)">
 </div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 252px 252px; gap: 16px">
-<img src="images/barista.jpg" alt="Barista making coffee at the Brew Table counter" style="grid-row: span 2; width: 100%; height: 100%; object-fit: cover; border-radius: 200px 200px 20px 20px; display: block">
-<img src="images/laptop.jpg" alt="Guest working on a laptop by the window" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block">
-<img src="images/nachos.jpg" alt="Loaded nachos" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block">
+</section>
+
+<!-- INTRO -->
+<section aria-label="Introduction" style="background: #FFFFFF; padding: 72px 24px 80px">
+<div style="max-width: 900px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 36px">
+<p style="margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; font-weight: 400; color: #7A706A">Warm brews, cozy tables, a home in the city. Brew Table in Jawalakhel serves brunch, craft brews and fine pours from 7am to 9pm, with cozy rooms upstairs and adventures that start right at our table.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="#about" class="bt-outline">Learn More <span aria-hidden="true">&rarr;</span></a>
+<a href="#full-menu" class="bt-outline">See the Menu <span aria-hidden="true">&rarr;</span></a>
 </div>
 </div>
 </section>
@@ -1278,6 +1292,10 @@ window.open('https://wa.me/9779702672356?text='+encodeURIComponent(lines.join('\
 </script>
 <a class="bt-wa" href="https://wa.me/9779702672356?text=Hello%20Brew%20Table!" target="_blank" rel="noopener" aria-label="Chat with Brew Table on WhatsApp"><span class="bt-wa-tip">Chat on WhatsApp</span><svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.44 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.52 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.4 1.38h.01c6.24 0 11.32-5.08 11.33-11.33a11.26 11.26 0 0 0-3.3-8.02"/></svg></a>
 <script>
+(function(){var links=[].slice.call(document.querySelectorAll('.bt-nav a[href^="#"]:not(.bt-nav-cta)'));if(!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)map[el.id]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('is-active');});map[e.target.id].classList.add('is-active');}});},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
