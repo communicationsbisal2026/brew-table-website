@@ -41,6 +41,50 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 .bt-burger[aria-expanded="true"] .l2{opacity:0}
 .bt-burger[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
 [id]{scroll-margin-top:90px}
+.bt-eyebrow{font-size:12px;letter-spacing:4px;font-weight:600;color:#C9A15C}
+.bt-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff}
+.bt-gallery img{width:100%;height:min(42vw,560px);object-fit:cover;display:block;transition:transform .6s, filter .6s}
+.bt-gallery img:hover{filter:brightness(1.05)}
+@media (max-width:860px){.bt-gallery{grid-template-columns:repeat(2,1fr)}.bt-gallery img{height:68vw}}
+.bt-journey{display:grid;grid-template-columns:1.1fr 1fr;background:#14100E;color:#F7F3EF;min-height:760px}
+.bt-journey-img img{width:100%;height:100%;min-height:520px;object-fit:cover;display:block}
+.bt-journey-text{padding:clamp(48px,7vw,110px) clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.bt-journey h2,.bt-shop h2{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(38px,4.8vw,64px);line-height:1.04;letter-spacing:-1px}
+.bt-steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.bt-steps li{display:flex;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid rgba(247,243,239,.14)}
+.bt-steps li:last-child{border-bottom:1px solid rgba(247,243,239,.14)}
+.bt-steps b{font-size:13px;letter-spacing:2px;color:#C9A15C;min-width:28px}
+.bt-steps h3{margin:0 0 4px;font-size:18px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.bt-steps p{margin:0;font-weight:300;color:#CFC4B8;font-size:15px}
+@media (max-width:900px){.bt-journey{grid-template-columns:1fr}.bt-journey-img img{min-height:0;height:70vw}}
+.bt-shop{background:#F7F3EF}
+.bt-shop-hero{position:relative;height:min(78vh,760px);min-height:460px;overflow:hidden}
+.bt-shop-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.bt-shop-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,14,0) 30%,rgba(20,16,14,.78) 100%)}
+.bt-shop-hero-text{position:absolute;z-index:1;right:clamp(24px,7vw,120px);top:50%;transform:translateY(-50%);color:#fff;max-width:460px;display:flex;flex-direction:column;gap:20px}
+.bt-tags{display:flex;flex-wrap:wrap;gap:8px}
+.bt-tags span{padding:8px 16px;border:1px solid rgba(255,255,255,.45);font-size:13px;letter-spacing:.5px}
+@media (max-width:760px){.bt-shop-hero:after{background:linear-gradient(180deg,rgba(20,16,14,0) 25%,rgba(20,16,14,.85) 100%)}.bt-shop-hero-text{top:auto;bottom:36px;transform:none;left:24px;right:24px}}
+.bt-roast-wrap{max-width:1200px;margin:0 auto;padding:80px 24px 96px;display:flex;flex-direction:column;gap:28px}
+.bt-roast-bar{height:10px;border-radius:999px;background:linear-gradient(90deg,#C99766,#8C5631,#5C3820,#21130A);position:relative;margin-bottom:22px}
+.bt-roast-bar span{position:absolute;top:18px;font-size:12px;letter-spacing:3px;font-weight:600;text-transform:uppercase;color:#7A706A}
+.bt-roast-bar span:last-child{right:0}
+.bt-roasts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:960px){.bt-roasts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.bt-roasts{grid-template-columns:1fr}}
+.bt-roast{background:#fff;padding:40px 28px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:transform .3s,box-shadow .3s}
+.bt-roast:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(42,29,22,.12)}
+.bt-roast h3{margin:14px 0 0;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#1A1210}
+.bt-roast p{margin:0;font-size:15px;color:#5C504A}
+.bt-roast span{font-size:12px;letter-spacing:1px;color:#9A8F87}
+.bt-roast-btn{margin-top:16px;display:inline-flex;align-items:center;height:44px;padding:0 28px;border:1.5px solid #1A1210;color:#1A1210;text-decoration:none;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.bt-roast-btn:hover{background:#1A1210;color:#fff}
+.bt-beans{display:flex;gap:6px;height:64px;align-items:center}
+.bt-beans i{display:block;width:34px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),transparent 45%),var(--c);position:relative;box-shadow:inset -4px -6px 10px rgba(0,0,0,.25)}
+.bt-beans i:nth-child(1){transform:rotate(-22deg)}.bt-beans i:nth-child(2){transform:translateY(-6px) scale(1.1)}.bt-beans i:nth-child(3){transform:rotate(22deg)}
+.bt-beans i:after{content:"";position:absolute;left:50%;top:10%;bottom:10%;width:3px;margin-left:-1.5px;border-radius:3px;background:rgba(0,0,0,.45);transform:rotate(8deg)}
+.bt-shop-note{margin:8px 0 0;text-align:center;color:#7A706A;font-size:15px}
+
 .bt-nav-cta{display:none}
 @media (max-width:980px){
  .bt-burger{display:inline-flex;order:2}
@@ -72,10 +116,11 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <nav id="bt-nav" class="bt-nav" aria-label="Main">
 <a href="#home" class="is-active">Home</a>
 <a href="#about">About Us</a>
+<a href="#coffee">Our Coffee</a>
+<a href="#beans">Shop Beans</a>
 <a href="#full-menu">Menu</a>
 <a href="#rooms">Rooms</a>
 <a href="#adventures">Adventures</a>
-<a href="#events">Events</a>
 <a href="#visit">Visit Us</a>
 <a class="bt-nav-cta" href="#contact">Book a Table</a>
 </nav>
@@ -103,6 +148,70 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <a href="#about" class="bt-outline">Learn More <span aria-hidden="true">&rarr;</span></a>
 <a href="#full-menu" class="bt-outline">See the Menu <span aria-hidden="true">&rarr;</span></a>
 </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section aria-label="Gallery" class="bt-gallery">
+<img src="images/breakfast.jpg" alt="Full breakfast at Brew Table">
+<img src="images/drink.jpg" alt="Fresh mocktail">
+<img src="images/laptop.jpg" alt="Guest working by the window">
+<img src="images/burger-mug.jpg" alt="Burger and fries">
+</section>
+
+<!-- FARM TO CUP -->
+<section id="coffee" class="bt-journey">
+<div class="bt-journey-img"><img src="images/barista.jpg" alt="Barista brewing Ethico Coffee at Brew Table"></div>
+<div class="bt-journey-text">
+<span class="bt-eyebrow">FROM OUR FARM TO YOUR CUP</span>
+<h2>Grown by us.<br>Roasted by us.</h2>
+<ol class="bt-steps">
+<li><b>01</b><div><h3>Our Farm</h3><p>Arabica grown on our own Nepali farm.</p></div></li>
+<li><b>02</b><div><h3>Harvest</h3><p>Ripe cherries, hand-picked and washed.</p></div></li>
+<li><b>03</b><div><h3>Roast</h3><p>Small batches, roasted here in Jawalakhel.</p></div></li>
+<li><b>04</b><div><h3>Your Cup</h3><p>Brewed fresh at our table, or at home.</p></div></li>
+</ol>
+</div>
+</section>
+
+<!-- BEANS SHOP -->
+<section id="beans" class="bt-shop">
+<div class="bt-shop-hero">
+<img src="images/coffee-bags2.jpg" alt="Ethico Coffee bags">
+<div class="bt-shop-hero-text">
+<span class="bt-eyebrow">ETHICO COFFEE</span>
+<h2>Light to dark.<br>Take it home.</h2>
+<div class="bt-tags"><span>100% Arabica</span><span>Washed</span><span>Whole bean · 250g</span></div>
+</div>
+</div>
+<div class="bt-roast-wrap">
+<div class="bt-roast-bar" aria-hidden="true"><span>Light</span><span>Dark</span></div>
+<div class="bt-roasts"><article class="bt-roast">
+<div class="bt-beans" style="--c:#B98352"><i></i><i></i><i></i></div>
+<h3>Light</h3>
+<p>Bright &amp; fruity</p>
+<span>Pour over · AeroPress</span>
+<a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20would%20like%20to%20order%20Ethico%20Coffee%20-%20Light%20roast%20%28250g%29." target="_blank" rel="noopener" class="bt-roast-btn">Order</a>
+</article><article class="bt-roast">
+<div class="bt-beans" style="--c:#8C5631"><i></i><i></i><i></i></div>
+<h3>Medium</h3>
+<p>Balanced &amp; sweet</p>
+<span>French press · Moka pot</span>
+<a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20would%20like%20to%20order%20Ethico%20Coffee%20-%20Medium%20roast%20%28250g%29." target="_blank" rel="noopener" class="bt-roast-btn">Order</a>
+</article><article class="bt-roast">
+<div class="bt-beans" style="--c:#5C3820"><i></i><i></i><i></i></div>
+<h3>Medium Dark</h3>
+<p>Chocolate &amp; full body</p>
+<span>Espresso · Latte</span>
+<a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20would%20like%20to%20order%20Ethico%20Coffee%20-%20Medium%20Dark%20roast%20%28250g%29." target="_blank" rel="noopener" class="bt-roast-btn">Order</a>
+</article><article class="bt-roast">
+<div class="bt-beans" style="--c:#2B190E"><i></i><i></i><i></i></div>
+<h3>Dark</h3>
+<p>Bold &amp; smoky</p>
+<span>Espresso · Milk drinks</span>
+<a href="https://wa.me/9779702672356?text=Hello%20Brew%20Table%21%20I%20would%20like%20to%20order%20Ethico%20Coffee%20-%20Dark%20roast%20%28250g%29." target="_blank" rel="noopener" class="bt-roast-btn">Order</a>
+</article></div>
+<p class="bt-shop-note">Freshly roasted in small batches. Order on WhatsApp or pick up at the café.</p>
 </div>
 </section>
 
@@ -167,19 +276,6 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <span style="margin-top: auto; padding-top: 8px; font-weight: 700; color: #B84A00; font-size: 15px">From Rs. 299</span>
 </div>
 </article>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: #3B2F2F; color: #F7F3EF; border-radius: 20px; overflow: hidden">
-<img src="images/coffee-bags2.jpg" alt="Two bags of Ethico Coffee on a wooden table" style="width: 100%; height: 360px; object-fit: cover; object-position: center 72%; display: block">
-<div style="padding: 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center">
-<span style="font-size: 12px; letter-spacing: 3px; font-weight: 600; color: #FF8A33">TAKE A TASTE HOME</span>
-<h3 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.5px">Ethico Coffee</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
-<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #6B5A55">100% Arabica</span>
-<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #6B5A55">Washed process</span>
-<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #6B5A55">Whole bean · 250g</span>
-</div>
-<p style="margin: 0; font-weight: 300; font-size: 15px; color: #E6D3B3">Every bag creates sustainable jobs for survivors and at-risk communities. Pick one up at the counter on your way out.</p>
-</div>
 </div>
 </div>
 </section>
