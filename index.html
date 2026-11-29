@@ -224,6 +224,13 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 @media (max-width:900px){.bt-learn-grid{grid-template-columns:1fr 1fr}.bt-learn-grid>div,.bt-learn-grid>div:not(:nth-child(3n+1)){padding:24px 20px 24px 0;border-left:0}.bt-learn-grid>div:nth-child(2n){padding-left:20px;border-left:1px solid rgba(59,47,47,.14)}}
 @media (max-width:560px){.bt-learn-grid{grid-template-columns:1fr}.bt-learn-grid>div:nth-child(2n){padding-left:0;border-left:0}}
 .bt-train{padding-bottom:clamp(48px,6vw,80px)}
+
+.bt-mv-toggle{background:transparent;cursor:pointer;font-family:inherit}
+.bt-mv-toggle .bt-arrow{display:inline-block;transition:transform .35s}
+.bt-mv-toggle[aria-expanded="true"] .bt-arrow{transform:rotate(180deg)}
+.bt-vm{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s ease,padding .6s ease,opacity .5s ease}
+.bt-vm>.bt-vm-inner{min-height:0;overflow:hidden}
+.bt-vm.bt-collapsed{grid-template-rows:0fr;padding-top:0;padding-bottom:0;opacity:0}
 </style>
 </head>
 <body>
@@ -285,12 +292,12 @@ a{color:#3B2F2F}a:hover{color:#B84A00}
 <h2>Brewing since 2013.<br><em>Over a decade of cups, stories and familiar faces.</em></h2>
 <p>What started in 2013 as a simple love for good coffee has been slowly roasting into something richer. Every year has added a little more flavour: more regulars, more conversations, more reasons to stay a while.</p>
 <p>We still pour our heart into every cup. Today we grow and roast our own coffee, host stays upstairs and set off on adventures with our sister team.</p>
-<a href="#mission" class="bt-outline">Our Mission <span aria-hidden="true">&rarr;</span></a>
+<button type="button" class="bt-outline bt-mv-toggle" aria-expanded="false" aria-controls="mission">Our Mission <span aria-hidden="true" class="bt-arrow">&darr;</span></button>
 </div>
 </section>
 
 <!-- VISION & MISSION -->
-<section id="mission" class="bt-vm">
+<section id="mission" class="bt-vm bt-collapsed" aria-hidden="true">
 <div class="bt-vm-inner">
 <span class="bt-eyebrow">OUR VISION &amp; MISSION</span>
 <h2>More than a cup.<br>A table for everyone.</h2>
@@ -1539,6 +1546,9 @@ window.open('https://wa.me/9779702672356?text='+encodeURIComponent(lines.join('\
 var map={};links.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el)map[el.id]=a;});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('is-active');});map[e.target.id].classList.add('is-active');}});},{rootMargin:'-45% 0px -50% 0px'});
 Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});})();
+(function(){var b=document.querySelector('.bt-mv-toggle'),m=document.getElementById('mission');if(!b||!m)return;
+b.addEventListener('click',function(){var open=m.classList.toggle('bt-collapsed')===false;b.setAttribute('aria-expanded',open);m.setAttribute('aria-hidden',!open);
+if(open){setTimeout(function(){m.scrollIntoView({behavior:'smooth',block:'start'});},250);}});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
