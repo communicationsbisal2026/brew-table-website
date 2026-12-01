@@ -1680,7 +1680,8 @@ function open(e){if(e)e.preventDefault();document.querySelectorAll('.bt-menu-ove
 function close(){m.classList.remove('open');m.setAttribute('aria-hidden','true');if(!document.querySelector('.bt-menu-overlay.open'))document.body.classList.remove('bt-lock');}
 document.querySelectorAll('a[href="#'+m.id+'"]').forEach(function(a){a.addEventListener('click',open);});
 c.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
-m.querySelectorAll('a[href^="#"]').forEach(function(a){if(a.getAttribute('href')!=='#'+m.id)a.addEventListener('click',close);});});})();
+m.querySelectorAll('a[href^="#"]').forEach(function(a){if(a.getAttribute('href')!=='#'+m.id)a.addEventListener('click',close);});
+if(location.hash==='#'+m.id)open();});})();
 (function(){var b=document.querySelector('.bt-burger'),n=document.getElementById('bt-nav');if(!b||!n)return;
 function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');}
 b.addEventListener('click',function(){set(!n.classList.contains('open'));});
