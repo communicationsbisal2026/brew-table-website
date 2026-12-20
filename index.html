@@ -1689,6 +1689,32 @@ b.addEventListener('click',function(){set(!n.classList.contains('open'));});
 n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
 })();
 </script>
+<script>
+/* Click tracking: each tracked tap loads /go/<name> in a hidden frame, which shows up under Pages in Vercel Analytics. */
+(function(){
+function hit(name){try{var f=document.createElement('iframe');f.src='/go/'+name;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0;visibility:hidden';document.body.appendChild(f);setTimeout(function(){f.remove();},15000);}catch(e){}}
+window.btTrack=hit;
+function area(el){var s=el.closest('section[id],footer,nav');return s?(s.id||s.tagName.toLowerCase()):'page';}
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+var h=a.getAttribute('href'),n=null;
+if(/wa\.me/.test(h)){
+ if(a.classList.contains('bt-wa'))n='whatsapp-button';
+ else if(a.classList.contains('bt-roast-btn')){var r=a.closest('.bt-roast'),t=r&&r.querySelector('h3');n='order-'+(t?t.textContent.trim().toLowerCase().replace(/\s+/g,'-'):'beans');}
+ else n='whatsapp-'+area(a);
+}else if(/^tel:/.test(h))n='call-'+area(a);
+else if(/^mailto:/.test(h))n='email-'+area(a);
+else if(/google\.com\/maps\/dir/.test(h))n='directions';
+else if(/google\.com\/maps/.test(h))n='map';
+else if(/instagram\.com/.test(h))n='instagram';
+else if(/facebook\.com/.test(h))n='facebook';
+else if(/tiktok\.com/.test(h))n='tiktok';
+if(n)hit(n);
+},true);
+var f=document.getElementById('contact');
+if(f)f.addEventListener('submit',function(){var s=f.querySelector('select');hit('booking-'+(s&&s.value?s.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):'form'));},true);
+})();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

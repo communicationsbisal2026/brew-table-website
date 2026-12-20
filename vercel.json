@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/go/:name", "destination": "/go/track.html" }],
+  "headers": [{ "source": "/go/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}
